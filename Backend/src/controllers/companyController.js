@@ -157,5 +157,63 @@ const updateCompany = async (req, res) => {
     }
 };
 
+// Handle retrieving all companies.
+const getAllCompanies = async (req, res) => {
+    try{
+        // Retrieve all companies from the database.
+        const companies = await Company.find();
+
+        // Return the retrieved companies.
+        return res.status(200).json({
+            success: true,
+            count: companies.length,
+            companies
+        });
+    }catch(error){
+        // Handle unexpected server or database errors.
+        console.error("Error fetching companies: ", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error."
+        });
+    }
+};
+
+const getCompanyById = async (req, res) => {
+
+    try{
+        const { id: companyId } = req.params;
+
+        if(!/^[0-9a-fA-F]{24}$/.test(companyId)){
+            return res.status(400).json({
+                success: false,
+                message: "Invalid company ID."
+            });
+        }
+
+        const company = await Company.findById(companyId);
+
+        if(!company){
+            return res.status(404).json({
+                success: false,
+                message: "Company not found."
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            company
+        });
+    }catch(error){
+        console.error("Error fetching company: ", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error."
+        });
+    }
+};
+
 // Export controller functions.
-module.exports = { createCompany, updateCompany };
+module.exports = { createCompany, updateCompany, getAllCompanies, getCompanyById };
