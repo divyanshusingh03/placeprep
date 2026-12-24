@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import api from "../../services/api";
 import './Signup.css';
 
 const Signup = () => {
@@ -9,18 +10,49 @@ const Signup = () => {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+    const [loading, setLoading] = useState(false);
 
-    function handleSubmit(e){
+    async function handleSubmit(e){
         e.preventDefault();
+
+        setError("");
+        setSuccess("");
 
         if(password !== confirmPassword){
             setError("Passwords do not match!");
             return;
         }
 
-        setError("");
+        if(password.length < 8){
+            setError("Password must be at least 8 characters long");
+            return;
+        }
 
-        console.log("Name: ", name, "Email: ", email);
+        try{
+            setLoading(true);
+
+            const response = await api.post("/auth/register",{
+                name,
+                email,
+                password
+            });
+
+            sessionStorage.setItem("token", response.data.token);
+
+            setSuccess(response.data.message);
+
+            setName("");
+            setEmail("");
+            setPassword("");
+            setConfirmPassword("");
+        }
+        catch(error){
+            setError(error.response?.data?.message || "Registration failed. Please try again.");
+        }
+        finally{
+            setLoading(false);
+        }
     }
 
     return (
@@ -48,8 +80,9 @@ const Signup = () => {
                     </div>
 
                     { error && <p className="error-message">{error}</p> }
+                    { success && <p className="success-message">{success}</p> }
 
-                    <button type="submit" className="signup-button">Create Account</button>
+                    <button type="submit" className="signup-button" disabled={loading} >{ loading ? "Creating account..." : "Create Account" }</button>
                 </form>
                 <p className="login-text">Already have an account? <Link to="/login">Sign In</Link></p>
             </div>

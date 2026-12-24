@@ -63,6 +63,13 @@
     margin-bottom: 15px;
 }
 
+/*Success message*/
+.success-message {
+    color: #16a34a;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
 /* Signup button */
 .signup-button{
     width: 100%;

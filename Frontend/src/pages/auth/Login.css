@@ -56,6 +56,20 @@
     font-size: 14px;
 }
 
+/*Error message*/
+.error-message{
+    color: #dc2626;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/*Success message*/
+.success-message {
+    color: #16a34a;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
 /* Login button */
 .login-button{
     width: 100%;
