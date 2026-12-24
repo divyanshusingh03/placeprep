@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./Login.css"
+import { Link } from "react-router-dom";
 
 const Login = () => {
 
@@ -31,7 +32,7 @@ return (
                     <button type="submit" className="login-button">Sign In</button>
                 </form>
 
-                <p className="signup-text">Don't have an account? <a href="#">Create account</a></p>
+                <p className="signup-text">Don't have an account? <Link to="/signup">Create account</Link></p>
         </div>
     </div>
 );

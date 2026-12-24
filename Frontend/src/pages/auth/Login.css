@@ -34,7 +34,7 @@
 }
 
 /* Form groups */
-.form-group{
+.login-card .form-group{
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -42,14 +42,14 @@
 }
 
 /* Labels */
-.form-group label{
+.login-card .form-group label{
     font-size: 14px;
     font-weight: 600;
     color: #334155;
 }
 
 /* Input fields */
-.form-group input{
+.login-card .form-group input{
     padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
@@ -87,5 +87,3 @@
     text-decoration: none;
     font-weight: 600;
 }
-
-/* Mobile responsive */
